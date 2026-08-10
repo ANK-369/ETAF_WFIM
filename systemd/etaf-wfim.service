@@ -1,0 +1,40 @@
+[Unit]
+Description=ETAF Weapon System Firmware Integrity Monitor
+Documentation=/opt/etaf-wfim/docs/ETAF_WFIM_Complete_Guide.md
+After=local-fs.target
+Before=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=root
+Group=root
+WorkingDirectory=/opt/etaf-wfim
+Environment="PYTHONPATH=/opt/etaf-wfim/src"
+
+# Boot-time verification
+ExecStart=/opt/etaf-wfim/venv/bin/python3 /opt/etaf-wfim/src/main.py --verify-boot --config /opt/etaf-wfim/config.json
+
+# Runtime monitoring (if enabled)
+ExecStartPost=/opt/etaf-wfim/venv/bin/python3 /opt/etaf-wfim/src/main.py --monitor --config /opt/etaf-wfim/config.json
+
+# Security hardening
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/etaf-wfim/logs /opt/etaf-wfim/data
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=etaf-wfim
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,28 @@
+{
+  "baseline_file": "./data/baseline.json",
+  "log_file": "./logs/integrity.log",
+  "hmac_key_file": "./.etaf_key",
+  "config_signature_file": "./.config_sig",
+  "state_file": "./data/state.json",
+  "alert_dir": "./logs/alerts",
+  "check_interval_seconds": 60,
+  "boot_verification": true,
+  "runtime_verification": true,
+  "on_demand_verification": true,
+  "tamper_response": "log",
+  "max_violations_before_lockdown": 3,
+  "lockdown_command": null,
+  "notify_command": null,
+  "components": [
+    {"name": "TestKernel", "path": "/boot/vmlinuz", "type": "kernel"},
+    {"name": "TestConfig", "path": "/etc/hostname", "type": "config"}
+  ],
+  "drop_privileges": false,
+  "target_user": "root",
+  "target_group": "root",
+  "base_name": "ETAF-WFIM-DEV",
+  "classification": "ETAF INTERNAL USE - DEVELOPMENT",
+  "operator_contact": "dev@localhost",
+  "maintenance_window_start": 2,
+  "maintenance_window_end": 4
+}

@@ -1,0 +1,10 @@
+# ETAF-WFIM Dependencies
+# Ethiopian Air Force Weapon System Firmware Integrity Monitor
+# Author: ANK
+
+# No external dependencies required for core functionality
+# Python 3.8+ standard library only
+
+# Testing (optional)
+pytest>=7.0.0
+pytest-cov>=4.0.0
