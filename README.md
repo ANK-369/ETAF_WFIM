@@ -12,7 +12,7 @@
 ## 🇪🇹 PROJECT B: ETAF WEAPON SYSTEM FIRMWARE INTEGRITY MONITOR (ETAF-WFIM)
 **Complete Production Package — Ready for Ethiopian Air Force Embedded Systems Defense**
 
-Your production-grade firmware integrity monitoring system is ready. Here is everything you need to deploy, research, and protect ETAF's embedded weapon systems from firmware tampering, supply chain attacks, and maintenance compromise.
+Our production-grade firmware integrity monitoring system is ready. Here is everything we need to deploy, research, and protect ETAF's embedded weapon systems from firmware tampering, supply chain attacks, and maintenance compromise.
 
 ---
 
